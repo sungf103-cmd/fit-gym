@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>헬스장 회원관리 - QR 발급 / 출입 처리</title>
+    <link rel="stylesheet" href="entry.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QR 발급 / 출입 처리</h1>
+            <nav>
+                <a href="members.html">회원관리</a>
+                <a href="login.html" class="logout-link">로그아웃</a>
+            </nav>
+        </header>
+
+        <div class="panels">
+            <!-- 왼쪽: QR 발급 -->
+            <div class="panel">
+                <h2>QR 발급</h2>
+                <div class="qr-controls">
+                    <select id="memberSelect"></select>
+                    <button id="generateBtn">QR 발급</button>
+                </div>
+
+                <div id="qrArea" class="qr-area">
+                    <p class="placeholder">회원을 선택하고 QR을 발급하세요.</p>
+                </div>
+
+                <div id="qrInfo" class="qr-info" style="display:none;">
+                    <p>남은 시간: <span id="timer" class="timer">10:00</span></p>
+                    <p class="token-label">토큰값 (스캔용)</p>
+                    <code id="tokenValue" class="token-value"></code>
+                    <button id="copyBtn" class="gray small">토큰 복사</button>
+                </div>
+            </div>
+
+            <!-- 오른쪽: 출입 처리 -->
+            <div class="panel">
+                <h2>출입 처리 (스캔)</h2>
+                <p class="hint">QR 토큰값을 입력(또는 붙여넣기)하고 출입을 확인하세요.</p>
+                <div class="scan-controls">
+                    <input type="text" id="scanInput" placeholder="QR 토큰값 입력" />
+                    <button id="scanBtn">출입 확인</button>
+                </div>
+
+                <div id="scanResult" class="scan-result">
+                    <p class="placeholder">결과가 여기에 표시됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR 코드 생성 라이브러리 (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="entry.js"></script>
+</body>
+</html>

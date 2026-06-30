@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>헬스장 회원관리 시스템</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- 상단 메뉴 -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <span class="brand">헬스장 회원관리 시스템</span>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-view="members">회원관리</button>
+                <button class="nav-btn" data-view="entry">QR / 출입</button>
+                <button class="nav-btn" data-view="dashboard">대시보드</button>
+                <a href="login.html" class="nav-logout">로그아웃</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content">
+
+        <!-- ===== 회원관리 화면 ===== -->
+        <section id="view-members" class="view active">
+            <div class="panel">
+                <h2>회원관리</h2>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="회원 이름 검색" />
+                    <button id="searchBtn">검색</button>
+                    <button id="memberResetBtn" class="gray">전체보기</button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>회원ID</th>
+                            <th>이름</th>
+                            <th>연락처</th>
+                            <th>회원권</th>
+                            <th>시작일</th>
+                            <th>만료일</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+                    <tbody id="memberList"></tbody>
+                </table>
+                <div class="pagination" id="memberPagination"></div>
+
+                <div class="form-box">
+                    <h3 id="formTitle">회원 등록</h3>
+                    <div class="form-grid">
+                        <input type="text" id="memberId" placeholder="회원ID (예: M154)" />
+                        <input type="text" id="name" placeholder="이름" />
+                        <input type="text" id="phone" placeholder="연락처 (010-0000-0000)" />
+                        <select id="membershipType">
+                            <option value="1개월권">1개월권</option>
+                            <option value="3개월권">3개월권</option>
+                            <option value="6개월권">6개월권</option>
+                            <option value="12개월권">12개월권</option>
+                        </select>
+                        <input type="date" id="startDate" />
+                        <input type="date" id="expireDate" />
+                    </div>
+                    <div class="form-buttons">
+                        <button id="saveBtn">등록</button>
+                        <button id="cancelBtn" class="gray" style="display:none;">취소</button>
+                    </div>
+                    <p id="formMessage" class="message"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== QR / 출입 화면 ===== -->
+        <section id="view-entry" class="view">
+            <div class="panels">
+                <div class="panel">
+                    <h2>QR 발급</h2>
+                    <div class="qr-controls">
+                        <select id="memberSelect"></select>
+                        <button id="generateBtn">QR 발급</button>
+                    </div>
+                    <div id="qrArea" class="qr-area">
+                        <p class="placeholder">회원을 선택하고 QR을 발급하세요.</p>
+                    </div>
+                    <div id="qrInfo" class="qr-info" style="display:none;">
+                        <p>남은 시간: <span id="timer" class="timer">10:00</span></p>
+                        <p class="token-label">토큰값 (스캔용)</p>
+                        <code id="tokenValue" class="token-value"></code>
+                        <button id="copyBtn" class="gray small">토큰 복사</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>출입 처리 (스캔)</h2>
+                    <p class="hint">QR 토큰값을 입력(또는 붙여넣기)하고 출입을 확인하세요.</p>
+                    <div class="scan-controls">
+                        <input type="text" id="scanInput" placeholder="QR 토큰값 입력" />
+                        <button id="scanBtn">출입 확인</button>
+                    </div>
+                    <div id="scanResult" class="scan-result">
+                        <p class="placeholder">결과가 여기에 표시됩니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 대시보드 화면 ===== -->
+        <section id="view-dashboard" class="view">
+            <div class="cards">
+                <div class="card">
+                    <p class="card-label">전체 회원</p>
+                    <p class="card-value" id="totalMembers">-</p>
+                </div>
+                <div class="card">
+                    <p class="card-label">전체 출입</p>
+                    <p class="card-value" id="totalEntries">-</p>
+                </div>
+                <div class="card">
+                    <p class="card-label">오늘 출입</p>
+                    <p class="card-value" id="todayEntries">-</p>
+                </div>
+            </div>
+
+            <div class="filter-box">
+                <input type="date" id="dateFilter" />
+                <input type="text" id="nameFilter" placeholder="회원 이름 검색" />
+                <button id="filterBtn">조회</button>
+                <button id="logResetBtn" class="gray">전체보기</button>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>출입일시</th>
+                        <th>회원ID</th>
+                        <th>회원명</th>
+                    </tr>
+                </thead>
+                <tbody id="logList"></tbody>
+            </table>
+            <div class="pagination" id="logPagination"></div>
+        </section>
+
+    </main>
+
+    <!-- QR 라이브러리 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>

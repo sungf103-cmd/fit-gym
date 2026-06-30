@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>헬스장 회원관리 - 관리자 대시보드</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>관리자 대시보드</h1>
+            <nav>
+                <a href="members.html">회원관리</a>
+                <a href="entry.html">QR/출입</a>
+                <a href="login.html" class="logout-link">로그아웃</a>
+            </nav>
+        </header>
+
+        <!-- 요약 카드 -->
+        <div class="cards">
+            <div class="card">
+                <p class="card-label">전체 회원</p>
+                <p class="card-value" id="totalMembers">-</p>
+            </div>
+            <div class="card">
+                <p class="card-label">전체 출입</p>
+                <p class="card-value" id="totalEntries">-</p>
+            </div>
+            <div class="card">
+                <p class="card-label">오늘 출입</p>
+                <p class="card-value" id="todayEntries">-</p>
+            </div>
+        </div>
+
+        <!-- 필터 -->
+        <div class="filter-box">
+            <input type="date" id="dateFilter" />
+            <input type="text" id="nameFilter" placeholder="회원 이름 검색" />
+            <button id="filterBtn">조회</button>
+            <button id="resetBtn" class="gray">전체보기</button>
+        </div>
+
+        <!-- 출입기록 표 -->
+        <table class="log-table">
+            <thead>
+                <tr>
+                    <th>출입일시</th>
+                    <th>회원ID</th>
+                    <th>회원명</th>
+                </tr>
+            </thead>
+            <tbody id="logList"></tbody>
+        </table>
+
+        <!-- 페이지네이션 -->
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

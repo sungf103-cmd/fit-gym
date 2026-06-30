@@ -1,0 +1,64 @@
+<html>
+<head>
+    <title>헬스장 회원관리 - 회원관리</title>
+    <link rel="stylesheet" href="members.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>회원관리</h1>
+            <a href="login.html" class="logout-link">로그아웃</a>
+        </header>
+
+        <!-- 검색 -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="회원 이름 검색" />
+            <button id="searchBtn">검색</button>
+            <button id="resetBtn" class="gray">전체보기</button>
+        </div>
+
+        <!-- 회원 목록 표 -->
+        <table class="member-table">
+            <thead>
+                <tr>
+                    <th>회원ID</th>
+                    <th>이름</th>
+                    <th>연락처</th>
+                    <th>회원권</th>
+                    <th>시작일</th>
+                    <th>만료일</th>
+                    <th>관리</th>
+                </tr>
+            </thead>
+            <tbody id="memberList">
+                <!-- JS가 여기에 회원 줄을 채워넣음 -->
+            </tbody>
+        </table>
+
+        <!-- 등록 / 수정 폼 -->
+        <div class="form-box">
+            <h2 id="formTitle">회원 등록</h2>
+            <div class="form-grid">
+                <input type="text" id="memberId" placeholder="회원ID (예: M004)" />
+                <input type="text" id="name" placeholder="이름" />
+                <input type="text" id="phone" placeholder="연락처 (010-0000-0000)" />
+                <select id="membershipType">
+                    <option value="1개월권">1개월권</option>
+                    <option value="3개월권">3개월권</option>
+                    <option value="6개월권">6개월권</option>
+                    <option value="12개월권">12개월권</option>
+                </select>
+                <input type="date" id="startDate" />
+                <input type="date" id="expireDate" />
+            </div>
+            <div class="form-buttons">
+                <button id="saveBtn">등록</button>
+                <button id="cancelBtn" class="gray" style="display:none;">취소</button>
+            </div>
+            <p id="formMessage" class="message"></p>
+        </div>
+    </div>
+
+    <script src="members.js"></script>
+</body>
+</html>
